@@ -1,0 +1,15 @@
+# Vesktop (state and session)
+config/vesktop/sessionData/
+config/vesktop/state.json
+
+# Logs and local bases
+**/LOG
+**/LOG.old
+**/CURRENT
+**/*.ldb
+**/*.log
+
+# Por si acaso
+.DS_Store
+Thumbs.db
+

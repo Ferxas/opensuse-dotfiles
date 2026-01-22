@@ -1,0 +1,162 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top",
+    "position": "right",
+    "width": 24,
+    "height": "100%",
+
+    "modules-left": [
+//	"backlight",
+//	"backlight/slider",	
+        "custom/menu",
+        "custom/noti",
+	"battery",
+        "hyprland/workspaces",
+
+    ],
+  
+   "modules-center": [
+	"custom/blue",
+        "clock",
+	"custom/music"
+    ],
+    "modules-right": [
+        "pulseaudio/slider",
+        "pulseaudio",
+	"tray",
+	"custom/cloudflare",
+	"custom/warp",
+        "network",
+        "custom/powermenu"
+    ],
+    // Modules configuration
+    "custom/cloudflare": {
+        "format": "",
+	"tooltip": false,
+	},
+    "custom/warp": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/warp-toggle.sh",
+        "interval": 1,
+        "on-click": "~/.config/waybar/scripts/warp-toggle.sh toggle",
+   	"return-type": "json",
+	},
+
+    "custom/blue": {
+    	"format": "{}",
+    	"exec": "sh ~/.config/rofi/blueman/bin/waybar-status.sh",
+    	"on-click": "sh ~/.config/rofi/blueman/bin/blueman.sh",
+    	"on-click-right": "sh ~/.config/rofi/blueman/bin/toggle.sh",
+    	"return-type": "json",
+    	"interval": 5
+    },
+
+    "custom/music": {
+	"format": "",
+	"on-click":"~/.config/rofi/applets/bin/mpd.sh",
+	},
+
+
+
+     "backlight/slider": {
+    	"min": 10,
+        "max": 100,
+        "orientation": "vertical",
+        "width": 18,
+     },
+
+
+	"backlight": {
+		"device": "intel_backlight",
+		"format": "",
+	},
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 150,
+        "orientation": "vertical",
+        "width": 18,
+    },
+
+    "custom/noti": {
+      "format":  "󰂚",
+      "on-click": "swaync-client -op",
+      "tooltip": false
+    },
+    "custom/menu": {
+        "format": "",
+        "on-click": "~/.config/rofi/launchers/type-7/launcher.sh",
+        "tooltip": false
+    },
+
+    "custom/powermenu": {
+	
+        "format": "󰐦",
+        "on-click": "sh ~/.config/rofi/powermenu/type-6/powermenu.sh",
+        "tooltip": false
+    },
+
+     "battery": {
+		"format": "{icon}",
+		"format-icons": ["<span color='#f38ba8'>󰂎</span>", "<span color='#fab387'>󰁺</span>", "<span color='#f9e2af'>󰁻</span>","<span color='#f9e2af'>󰁼</span>","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
+		"format-charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+		"interval": 2,
+		"tooltip": true,
+		"tooltip-format": "{capacity}%",	
+    	},
+
+"hyprland/workspaces": {
+    "all-outputs": true,
+    "disable-scroll": true,
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "active": "",
+      "urgent": "",
+      "focused": ""
+    },
+    "on-click": "activate",
+    "active": true
+},
+
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+    },
+    "clock": {
+        "format": "{:%H\n%M}",  // \n para separar horas y minutos en líneas distintas
+        "tooltip": false,
+        "rotate": 0,            // No rotar el texto
+        "on-click": "swaymsg exec wofi --show drun"
+    },
+
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "",
+        "format-ethernet": "󰈁",
+        "tooltip-format": "Network",
+        "format-linked": "󰈁",
+        "format-disconnected": "⚠",
+	"on-click": "~/.config/rofi/wifiman/bin/blueman.sh"
+    },
+    "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
+        "format-bluetooth-muted": "󰝟 {icon}",
+        "format-muted": "󰝟",
+        "format-source": "",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    }
+}
+
+
